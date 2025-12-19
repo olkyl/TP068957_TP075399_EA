@@ -19,7 +19,7 @@ public class ValidationUtil {
     }
     
     /**
-     * Capitalize each word in a string
+     * Capitalize each word in a string ghh
      * e.g. "john doe smith" -> "John Doe Smith"
      */
     public static String capitalizeFullName(String name) {
