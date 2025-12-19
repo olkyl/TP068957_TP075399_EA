@@ -16,4 +16,5 @@
 </c:if>
     
 <a href="manageClass.jsp">Manage Classes</a> | 
+<a href="enrollStudents.jsp">Enroll Students</a> | 
 <a href="${pageContext.request.contextPath}/Logout">Logout</a>

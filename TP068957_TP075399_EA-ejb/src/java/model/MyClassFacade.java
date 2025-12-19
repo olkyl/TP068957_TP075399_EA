@@ -49,4 +49,39 @@ public class MyClassFacade extends AbstractFacade<MyClass> {
         return null; // Valid
     }
     
+    /**
+     * Count students currently enrolled in a class
+     */
+    public int countEnrolledStudents(String classId) {
+        Query query = em.createQuery(
+            "SELECT COUNT(s) FROM MyStudent s WHERE s.enrolledClass.classId = :classId");
+        query.setParameter("classId", classId);
+        Long count = (Long) query.getSingleResult();
+        return count.intValue();
+    }
+    
+    /**
+     * Check if class has available slots
+     */
+    public boolean hasAvailableSlots(String classId) {
+        MyClass myClass = em.find(MyClass.class, classId);
+        if (myClass == null) {
+            return false;
+        }
+        int enrolled = countEnrolledStudents(classId);
+        return enrolled < myClass.getClassSize();
+    }
+    
+    /**
+     * Get available slots count
+     */
+    public int getAvailableSlots(String classId) {
+        MyClass myClass = em.find(MyClass.class, classId);
+        if (myClass == null) {
+            return 0;
+        }
+        int enrolled = countEnrolledStudents(classId);
+        return myClass.getClassSize() - enrolled;
+    }
+    
 }

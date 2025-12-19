@@ -53,7 +53,7 @@ public class ValidationUtil {
         }
         
         // Remove spaces and convert to uppercase
-        return icNumber.trim().toUpperCase().replaceAll("\\s+", "");
+        return icNumber.trim().toUpperCase().replaceAll("[^A-Za-z0-9]", "");
     }
 
     /**
@@ -65,7 +65,7 @@ public class ValidationUtil {
             return phone;
         }
         
-        // Keep only digits
+        // Remove non-numbers
         return phone.replaceAll("[^0-9]", "");
     }
 
@@ -386,6 +386,72 @@ public class ValidationUtil {
         if (userIdToDelete.equals(currentUserId)) {
             return "You cannot delete yourself!";
         }
+        return null;
+    }
+    
+    // ========== STUDENT ENROLLMENT VALIDATIONS ==========
+
+    /**
+     * Validate enrollment capacity
+     * @param currentEnrollment current number of students enrolled
+     * @param maxCapacity maximum class size
+     * @param studentsToEnroll number of students attempting to enroll
+     * @return error message or null if valid
+     */
+    public static String validateEnrollmentCapacity(int currentEnrollment, int maxCapacity, int studentsToEnroll) {
+        if (studentsToEnroll <= 0) {
+            return "Please select at least one student to enroll!";
+        }
+        
+        int availableSlots = maxCapacity - currentEnrollment;
+        
+        if (availableSlots <= 0) {
+            return "Class is full! No more students can be enrolled.";
+        }
+        
+        if (studentsToEnroll > availableSlots) {
+            return "Cannot enroll " + studentsToEnroll + " student(s). Only " + availableSlots + " slot(s) available.";
+        }
+        
+        return null;
+    }
+
+    /**
+     * Check if class is full
+     * @param currentEnrollment current number of students enrolled
+     * @param maxCapacity maximum class size
+     * @return true if class is full
+     */
+    public static boolean isClassFull(int currentEnrollment, int maxCapacity) {
+        return currentEnrollment >= maxCapacity;
+    }
+
+    /**
+     * Get available slots in a class
+     * @param currentEnrollment current number of students enrolled
+     * @param maxCapacity maximum class size
+     * @return number of available slots (minimum 0)
+     */
+    public static int getAvailableSlots(int currentEnrollment, int maxCapacity) {
+        int available = maxCapacity - currentEnrollment;
+        return Math.max(available, 0);
+    }
+
+    /**
+     * Validate student can be enrolled
+     * @param studentId student ID to enroll
+     * @param isAlreadyEnrolled whether student is already enrolled in a class
+     * @return error message or null if valid
+     */
+    public static String validateStudentEnrollment(String studentId, boolean isAlreadyEnrolled) {
+        if (studentId == null || studentId.trim().isEmpty()) {
+            return "Student ID is required!";
+        }
+        
+        if (isAlreadyEnrolled) {
+            return "Student is already enrolled in a class!";
+        }
+        
         return null;
     }
 }

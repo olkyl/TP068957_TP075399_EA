@@ -74,6 +74,15 @@
         <servlet-name>EditProfile</servlet-name>
         <url-pattern>/UTIL/EditProfile</url-pattern>
     </servlet-mapping>
+    <!-- ******************** ACA. LEADER Edit Profile Servlet ******************** -->
+    <servlet-mapping>
+        <servlet-name>EnrollStudents</servlet-name>
+        <url-pattern>/ADM/EnrollStudents</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>EnrollStudents</servlet-name>
+        <servlet-class>controller.ADM.EnrollStudents</servlet-class>
+    </servlet>
     <session-config>
         <session-timeout>
             30

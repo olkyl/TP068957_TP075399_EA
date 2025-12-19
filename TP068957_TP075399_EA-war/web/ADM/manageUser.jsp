@@ -197,6 +197,6 @@
             </div>
         </div>
         
-        <script src="${pageContext.request.contextPath}/js/manage-user.js"></script>
+        <script src="${pageContext.request.contextPath}/js/manage-User.js"></script>
     </body>
 </html>
