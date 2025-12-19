@@ -25,6 +25,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>New User Registration Page</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
     </head>
     <body>
         <%@ include file="navigation.jsp" %> 
@@ -104,26 +105,6 @@
             </p>
         </form>
         
-        <script>
-            function toggleFacultyField() {
-                var role = document.getElementById('role').value;
-                var facultyField = document.getElementById('facultyField');
-                var facultySelect = document.getElementById('facultyId');
-
-                if (role === 'ACADEMIC_LEADER' || role === 'LECTURER') {
-                    facultyField.style.display = 'block';
-                    facultySelect.required = true;
-                } else {
-                    facultyField.style.display = 'none';
-                    facultySelect.required = false;
-                    facultySelect.value = '';
-                }
-            }
-            
-            function resetForm() {
-                document.getElementById('facultyField').style.display = 'none';
-                document.getElementById('facultyId').required = false;
-            }
-        </script>
+        <script src="${pageContext.request.contextPath}/js/manage-user.js"></script>
     </body>
 </html>

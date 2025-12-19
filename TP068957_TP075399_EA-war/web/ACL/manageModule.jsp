@@ -50,6 +50,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Module Management Page</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
     </head>
     <body>
         <%@ include file="navigation.jsp" %>
@@ -90,7 +91,7 @@
                         </c:forEach>
                     </select>
                     <c:if test="${empty lecturerList}">
-                        <br><small style="color:orange;">No lecturers available in your faculty.</small>
+                        <br><small class="msg-warning">No lecturers available in your faculty.</small>
                     </c:if>
                 </p>
                 <p>
@@ -110,7 +111,7 @@
                 <p>
                     <label for="moduleIdDisplay">Module ID</label><br>
                     <input type="text" id="moduleIdDisplay" size="20" 
-                           value="${editModule.moduleId}" readonly style="background-color:#eee;">
+                           value="${editModule.moduleId}" readonly>
                     <small>(Cannot be changed)</small>
                 </p>
                 <p>
@@ -172,7 +173,7 @@
         
         <%-- Modules Table --%>
         <c:if test="${not empty moduleList}">
-            <table border="1" cellpadding="5">
+            <table>
                 <thead>
                     <tr>
                         <th>Module ID</th>
@@ -194,12 +195,12 @@
                                     ${mdl.moduleDesc.length() > 50 ? mdl.moduleDesc.substring(0, 50).concat('...') : mdl.moduleDesc}
                                 </c:if>
                                 <c:if test="${empty mdl.moduleDesc}">
-                                    <span style="color:gray;">-</span>
+                                    <span class="text-muted">-</span>s
                                 </c:if>
                             </td>
                             <td>
                                 <c:if test="${mdl.assignedLecturer == null}">
-                                    <span style="color:orange;">NA</span>
+                                    <span class="msg-warning">NA</span>
                                 </c:if>
                                 <c:if test="${mdl.assignedLecturer != null}">
                                     ${mdl.lecturerName}
@@ -207,8 +208,7 @@
                             </td>
                             <td>
                                 <a href="${pageContext.request.contextPath}/ACL/manageModule.jsp?editId=${mdl.moduleId}">Edit</a> |
-                                <a href="${pageContext.request.contextPath}/ACL/ManageModule?action=delete&moduleId=${mdl.moduleId}" 
-                                   onclick="return confirm('Are you sure you want to delete this module?');">Delete</a>
+                                <a href="#" onclick="confirmDelete('${mdl.moduleId}', '${mdl.moduleName}')">Delete</a>
                             </td>
                         </tr>
                     </c:forEach>
@@ -219,52 +219,25 @@
         
         <%-- No Results Message --%>
         <c:if test="${empty moduleList}">
-            <p style="color:orange;">No modules found. Create your first module above.</p>
+            <p class="msg-warning">No modules found. Create your first module above.</p>
         </c:if>
         
+        <%-- Delete Confirmation Modal --%>
+        <div id="deleteModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>Confirm Delete</h3>
+                <p>You are about to delete: <strong id="deleteModuleName"></strong></p>
+                <form action="${pageContext.request.contextPath}/ACL/ManageModule" method="POST">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" id="deleteModuleId" name="moduleId" value="">
+                    <p>
+                        <button type="submit">Confirm Delete</button>
+                        <button type="button" onclick="closeDeleteModal()">Cancel</button>
+                    </p>
+                </form>
+            </div>
+        </div>
+        
     </body>
-    <script>
-        // Word counter for create form
-        function countWords(text) {
-            if (!text || text.trim() === '') return 0;
-            return text.trim().split(/\s+/).length;
-        }
-
-        var descField = document.getElementById('moduleDesc');
-        var wordCountDisplay = document.getElementById('wordCount');
-
-        if (descField && wordCountDisplay) {
-            descField.addEventListener('input', function() {
-                var words = countWords(this.value);
-                wordCountDisplay.textContent = words + ' / 200 words';
-
-                if (words > 200) {
-                    wordCountDisplay.style.color = 'red';
-                } else {
-                    wordCountDisplay.style.color = 'black';
-                }
-            });
-        }
-
-        // Word counter for edit form
-        var descFieldEdit = document.getElementById('moduleDescEdit');
-        var wordCountDisplayEdit = document.getElementById('wordCountEdit');
-
-        if (descFieldEdit && wordCountDisplayEdit) {
-            // Initial count
-            var initialWords = countWords(descFieldEdit.value);
-            wordCountDisplayEdit.textContent = initialWords + ' / 200 words';
-
-            descFieldEdit.addEventListener('input', function() {
-                var words = countWords(this.value);
-                wordCountDisplayEdit.textContent = words + ' / 200 words';
-
-                if (words > 200) {
-                    wordCountDisplayEdit.style.color = 'red';
-                } else {
-                    wordCountDisplayEdit.style.color = 'black';
-                }
-            });
-        }
-    </script>
+    <script src="${pageContext.request.contextPath}/js/manage-Module.js"></script>
 </html>

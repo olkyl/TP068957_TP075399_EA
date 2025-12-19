@@ -37,6 +37,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>User Management Page</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
     </head>
     <body>
         <%@ include file="navigation.jsp" %> 
@@ -176,9 +177,9 @@
             </form>
         </c:if>
         
-        <%-- Delete Confirmation Form (Hidden) --%>
-        <div id="deleteModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:1000;">
-            <div style="background-color:white; padding:20px; margin:15% auto; width:300px; border-radius:5px;">
+        <%-- Delete Confirmation Modal --%>
+        <div id="deleteModal" class="modal-overlay">
+            <div class="modal-content">
                 <h3>Confirm Delete</h3>
                 <p>You are about to delete: <strong id="deleteUserName"></strong></p>
                 <form action="${pageContext.request.contextPath}/ADM/ManageUser" method="POST">
@@ -196,39 +197,6 @@
             </div>
         </div>
         
-        <script>
-            function toggleFacultyField() {
-                var role = document.getElementById('role');
-                if (!role) return;
-
-                var facultyField = document.getElementById('facultyField');
-                var facultySelect = document.getElementById('facultyId');
-
-                if (role.value === 'ACADEMIC_LEADER' || role.value === 'LECTURER') {
-                    facultyField.style.display = 'block';
-                    facultySelect.required = true;
-                } else {
-                    facultyField.style.display = 'none';
-                    facultySelect.required = false;
-                    facultySelect.value = '';
-                }
-            }
-            
-            function confirmDelete(userId, userName) {
-                document.getElementById('deleteUserId').value = userId;
-                document.getElementById('deleteUserName').textContent = userName;
-                document.getElementById('adminPassword').value = '';
-                document.getElementById('deleteModal').style.display = 'block';
-            }
-            
-            function closeDeleteModal() {
-                document.getElementById('deleteModal').style.display = 'none';
-            }
-            
-            // Run on page load to show faculty field if editing Academic Leader or Lecturer
-            window.onload = function() {
-                toggleFacultyField();
-            };
-        </script>
+        <script src="${pageContext.request.contextPath}/js/manage-user.js"></script>
     </body>
 </html>
