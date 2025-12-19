@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <welcome-file-list>
+        <welcome-file>UTIL/login.jsp</welcome-file>
+    </welcome-file-list>
+    <!-- ******************** Login and logout Servlet ******************** -->
+    <servlet-mapping>
+        <servlet-name>Login</servlet-name>
+        <url-pattern>/Login</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Logout</servlet-name>
+        <url-pattern>/Logout</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>Login</servlet-name>
+        <servlet-class>controller.UTIL.Login</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>Logout</servlet-name>
+        <servlet-class>controller.UTIL.Logout</servlet-class>
+    </servlet>
+    <!-- ******************** ADMIN Register User Servlet ******************** -->
+    <servlet-mapping>
+        <servlet-name>RegisterUser</servlet-name>
+        <url-pattern>/ADM/RegisterUser</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>RegisterUser</servlet-name>
+        <servlet-class>controller.ADM.RegisterUser</servlet-class>
+    </servlet>
+    <!-- ******************** ADMIN Manage User (CRUD) Servlet ******************** -->
+    <servlet-mapping>
+        <servlet-name>ManageUser</servlet-name>
+        <url-pattern>/ADM/ManageUser</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>ManageUser</servlet-name>
+        <servlet-class>controller.ADM.ManageUser</servlet-class>
+    </servlet>
+    <!-- ******************** ADMIN Manage Grades Servlet ******************** -->
+    <servlet>
+        <servlet-name>ManageGrading</servlet-name>
+        <servlet-class>controller.ADM.ManageGrading</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageGrading</servlet-name>
+        <url-pattern>/ADM/ManageGrading</url-pattern>
+    </servlet-mapping>
+    <!-- ******************** ADMIN Manage Classes (CRUD) Servlet ******************** -->
+    <servlet>
+        <servlet-name>ManageClass</servlet-name>
+        <servlet-class>controller.ADM.ManageClass</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageClass</servlet-name>
+        <url-pattern>/ADM/ManageClass</url-pattern>
+    </servlet-mapping>
+    <!-- ******************** ACA. LEADER Manage Module (CRUD) Servlet ******************** -->
+    <servlet>
+        <servlet-name>ManageModule</servlet-name>
+        <servlet-class>controller.ACL.ManageModule</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManageModule</servlet-name>
+        <url-pattern>/ACL/ManageModule</url-pattern>
+    </servlet-mapping>
+    <!-- ******************** ACA. LEADER Edit Profile Servlet ******************** -->
+    <servlet>
+        <servlet-name>EditProfile</servlet-name>
+        <servlet-class>controller.UTIL.EditProfile</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditProfile</servlet-name>
+        <url-pattern>/UTIL/EditProfile</url-pattern>
+    </servlet-mapping>
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
